@@ -119,6 +119,7 @@ public class MainActivity extends android.app.Activity {
         File cf = cacheFile();
         if (cf.exists()) cache = readFile(cf);
         refreshAppsAsync();
+        if (LockService.enabled(this)) { try { LockService.setEnabled(this, true); } catch (Exception ignored) {} }
     }
 
     @Override protected void onDestroy() {
@@ -352,6 +353,36 @@ public class MainActivity extends android.app.Activity {
             startAny(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY), new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS));
         }
         @JavascriptInterface public void openSaver() { start(new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS)); }
+
+        /* ---------- экран блокировки ---------- */
+
+        @JavascriptInterface public String lockStatus() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("enabled", LockService.enabled(MainActivity.this));
+                o.put("overlay", LockService.canShow(MainActivity.this));
+                o.put("notifPerm", Build.VERSION.SDK_INT < 33
+                        || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED);
+                return o.toString();
+            } catch (Exception e) { return "{}"; }
+        }
+
+        @JavascriptInterface public void setLock(boolean on) {
+            runOnUiThread(() -> {
+                try { LockService.setEnabled(MainActivity.this, on); } catch (Exception ignored) {}
+                if (on && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+            });
+        }
+
+        @JavascriptInterface public void askOverlay() {
+            start(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+        }
+
+        @JavascriptInterface public void previewLock() {
+            start(new Intent(MainActivity.this, LockActivity.class));
+        }
 
         /* ---------- шторка: быстрые кнопки ---------- */
 

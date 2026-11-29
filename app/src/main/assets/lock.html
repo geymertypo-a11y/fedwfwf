@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Экран блокировки</title>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;user-select:none;-webkit-user-select:none}
+body{touch-action:none;font-family:"HarmonyOS Sans","Huawei Sans",system-ui,sans-serif;color:#fff}
+#scrim{position:fixed;top:0;right:0;bottom:0;left:0;background:linear-gradient(rgba(0,0,0,var(--s)),rgba(0,0,0,calc(var(--s) * .4)) 45%,rgba(0,0,0,var(--s)))}
+#stage{position:fixed;top:0;right:0;bottom:0;left:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+#stage.drag{transition:none}
+.hint{position:fixed;left:0;right:0;bottom:46px;text-align:center;font-size:14px;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hint svg{display:block;margin:0 auto 6px;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;animation:up 1.8s ease-in-out infinite}
+@keyframes up{0%,100%{transform:translateY(4px);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hint svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="scrim"></div>
+<div id="stage"><div id="face"></div>
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg>Проведите вверх, чтобы разблокировать</div>
+</div>
+<script src="faces.js"></script>
+<script>
+{
+const A=window.Android||null,$=id=>document.getElementById(id);
+let lk={};
+function load(){try{lk=(JSON.parse(localStorage.getItem("dl")||"{}").lk)||{}}catch(e){lk={}}
+  document.documentElement.style.setProperty("--s",String(Math.max(0,Math.min(80,+(lk.scrim==null?25:lk.scrim)))/100))}
+function draw(){
+  let inf={};if(A){try{inf=JSON.parse(A.info())}catch(e){}}else inf={batt:87,notif:3};
+  $("face").innerHTML=renderFace(lk,new Date(),inf,innerWidth);
+}
+let timer=0;
+function schedule(){
+  clearTimeout(timer);const sec=(lk.face==="analog"&&lk.sec!==false);
+  timer=setTimeout(()=>{draw();schedule()},sec?1000-Date.now()%1000:60000-Date.now()%60000+30);
+}
+window.onShow=()=>{load();const st=$("stage");st.style.transform="";st.style.opacity="";draw();schedule()};
+window.onUnlockCancel=()=>{const st=$("stage");st.style.transform="";st.style.opacity=""};
+/* свайп вверх */
+let y0=null,id=null;
+addEventListener("pointerdown",e=>{y0=e.clientY;id=e.pointerId});
+addEventListener("pointermove",e=>{if(y0==null||e.pointerId!==id)return;const dy=Math.min(0,e.clientY-y0),st=$("stage");st.classList.add("drag");st.style.transform=`translateY(${dy}px)`;st.style.opacity=String(1+dy/innerHeight*1.6)});
+const end=e=>{if(y0==null)return;const dy=e.clientY-y0,st=$("stage");st.classList.remove("drag");y0=null;
+  if(dy<-innerHeight*.16){st.style.transform=`translateY(-${innerHeight*.5}px)`;st.style.opacity="0";A?A.unlock():setTimeout(window.onShow,600)}
+  else{st.style.transform="";st.style.opacity=""}};
+addEventListener("pointerup",end);addEventListener("pointercancel",end);
+onShow();
+}
+</script>
+</body>
+</html>

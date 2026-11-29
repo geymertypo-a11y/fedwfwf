@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden}
 body{color:var(--txt);font:16px/1.4 "Space Grotesk",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 [hidden]{display:none!important}
 .dot{font-family:Doto,"Space Grotesk",monospace;font-weight:900}
-#pager{position:fixed;inset:0;display:flex;width:200%;transform:translateX(-50%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+#pager{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;width:200%;transform:translateX(-50%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
 #pager.open{transform:translateX(0)}#pager.drag{transition:none}
 #pager.rev{flex-direction:row-reverse;transform:none}#pager.rev.open{transform:translateX(-50%)}
 .page{position:relative;width:50%;height:100%;display:flex;flex-direction:column}
@@ -24,7 +24,7 @@ body{color:var(--txt);font:16px/1.4 "Space Grotesk",system-ui,sans-serif;user-se
 .fav{margin-top:auto;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:22px 6px;justify-items:center}
 .ic{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font-size:12px;text-align:center}
 .ic span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.im{flex:none;width:var(--isz);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:var(--shape)}
+.im{flex:none;width:var(--isz);height:var(--isz);display:grid;place-items:center;overflow:hidden;border-radius:var(--shape)}
 .im img{width:100%;height:100%;display:block}
 .im.mono img{filter:grayscale(1) contrast(1.15)}
 .im.ph{background:var(--cl);font:700 calc(var(--isz)*.42) "Space Grotesk",sans-serif}
@@ -40,7 +40,7 @@ body{color:var(--txt);font:16px/1.4 "Space Grotesk",system-ui,sans-serif;user-se
 .alist::-webkit-scrollbar{display:none}
 .lh{padding:14px 0 4px;font-size:var(--lhs);line-height:1;color:var(--lhc)}
 .ai{display:flex;align-items:center;gap:14px;min-height:calc(var(--dsz) + 12px);font-size:var(--dfs);transform-origin:left center;contain:layout style}
-.ai .im{width:var(--dsz)}
+.ai .im{width:var(--dsz);height:var(--dsz)}
 .ai.pr{opacity:.5}
 .none{padding:30px 0;opacity:.6}
 .rail{position:absolute;right:4px;top:150px;bottom:40px;width:36px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;touch-action:none;z-index:3}
@@ -48,21 +48,79 @@ body{color:var(--txt);font:16px/1.4 "Space Grotesk",system-ui,sans-serif;user-se
 .bubble{position:fixed;right:56px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:38px;opacity:0;transition:opacity .2s;pointer-events:none;transform:translateY(-50%);z-index:5}
 .bubble.on{opacity:1}
 /* листы */
-.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
+.shade{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end}
 .sheet{width:100%;max-height:86%;overflow-y:auto;background:#121212;color:#eee;border-radius:26px 26px 0 0;padding:22px 20px 40px;touch-action:pan-y;text-shadow:none}
 .sheet h2{margin:0 0 4px;font-size:22px}.sheet h4{margin:22px 0 8px;font-size:15px;color:#9a9a9a;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .chip{min-height:42px;padding:0 15px;border-radius:99px;border:1px solid #333;background:transparent;color:#eee;font:500 15px "Space Grotesk",sans-serif}
 .chip.on{background:#eee;color:#111;border-color:#eee}
 .chip.red{background:#d71921;border-color:#d71921;color:#fff}
-.rl{display:flex;align-items:center;gap:12px;width:100%;font-size:15px;margin-top:6px}.rl span{width:8.5em;color:#bbb}.rl input{flex:1;accent-color:#d71921;height:40px}
-.tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;width:100%}.tg input{width:22px;height:22px;accent-color:#d71921}
+.rl{display:flex;align-items:center;gap:12px;width:100%;font-size:15px;margin-top:6px}.rl span{width:8.5em;color:#bbb}.rl input{flex:1;accent-color:var(--acc);height:40px}
+.tg{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;width:100%}.tg input{width:22px;height:22px;accent-color:var(--acc)}
 .clr{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;margin-right:16px}
 .clr input{width:34px;height:34px;border:0;border-radius:50%;padding:0;background:none}
 body.noblur .drawer{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.lite #pager,body.lite #qs{transition-duration:.22s}
+/* общие куски */
+.pdots{display:none}
+#qsback{position:fixed;top:0;right:0;bottom:0;left:0;z-index:7;background:rgba(0,0,0,.28)}
+#qs.ntf .tiles,#qs.ntf .brt{display:none}
+#qs.ctl .nhead,#qs.ctl .nlist{display:none}
+#qs.ctl{bottom:auto;padding-bottom:4px}
+.fcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;touch-action:pan-x;scrollbar-width:none}
+.fcar::-webkit-scrollbar{display:none}
+.fp{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;color:inherit;font:500 14px inherit;padding:0}
+.fp .scr{position:relative;width:138px;height:306px;border-radius:20px;overflow:hidden;background:linear-gradient(165deg,#3a4f86,#8a5a7d 60%,#d08a6a);box-shadow:0 0 0 2px transparent}
+.fp.on .scr{box-shadow:0 0 0 3px var(--acc)}
+.fp.on{color:var(--acc)}
+.lkst{border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px;background:rgba(127,127,127,.12)}
+/* ===== HarmonyOS ===== */
+body.hm{font-family:"HarmonyOS Sans","HONOR Sans","Huawei Sans",system-ui,"Roboto",sans-serif}
+body.hm .dot{font-family:inherit;font-weight:300}
+body.hm .clock{font-weight:200;letter-spacing:-1px;line-height:1}
+body.hm .clock b{color:inherit;font-weight:200}
+body.hm .hcard{background:rgba(255,255,255,.16);border-radius:28px;padding:20px 22px 18px;text-shadow:none}
+body.hm:not(.noblur) .hcard,body.hm:not(.noblur) .dockbar{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.hm .info{font-size:16px;opacity:.92}
+body.hm .pdots{display:flex;justify-content:center;gap:7px;margin-top:auto;padding-bottom:12px}
+body.hm .pdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5)}body.hm .pdots i.on{width:14px;background:#fff}
+body.hm .dockbar{background:rgba(255,255,255,.18);border-radius:30px;padding:14px 8px 12px}
+body.hm .fav{margin-top:0}
+body.hm .ic{font-size:12px}
+body.hm .hint{margin-top:14px}
+body.hm .dtop h3{font-weight:600;font-size:28px}
+body.hm .lh{font-weight:600;font-size:calc(var(--lhs) * .6);padding-top:18px}
+body.hm .srch{background:rgba(255,255,255,.16);padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:20px;background-position:16px center}
+body.hm .bubble{font-family:inherit;font-weight:500}
+body.hm #qs{background:rgba(241,243,245,.88);color:#191919;border-radius:0 0 30px 30px}
+body.hm.noblur #qs{background:rgba(241,243,245,.98)}
+body.hm .qtime{font-weight:200}body.hm .qtime b{color:inherit;font-weight:200}
+body.hm .rb{background:#fff;color:#333}
+body.hm .tile{color:#333}
+body.hm .tile i{border-radius:50%;background:#fff;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+body.hm .tile.on i{background:var(--acc);color:#fff}body.hm .tile.on{color:#191919}
+body.hm .tile.wide{grid-column:span 2;flex-direction:row;justify-content:flex-start;gap:10px;background:#fff;border-radius:24px;padding:12px 14px;font-size:14px;text-align:left}
+body.hm .tile.wide i{width:40px;height:40px;background:#f1f3f5}
+body.hm .tile.wide.on{background:var(--acc);color:#fff}body.hm .tile.wide.on i{background:rgba(255,255,255,.22)}
+body.hm .brt{background:#fff;border-radius:26px;margin:8px 14px 0;padding:4px 14px}
+body.hm .brt svg{stroke:#555}
+body.hm .brt .chip{border-color:#d6d6d6;color:#333}
+body.hm .nhead{color:#555}body.hm .nhead .chip{border-color:#ccc;color:#333}
+body.hm .nc{background:rgba(255,255,255,.95);color:#191919;border-radius:24px}
+body.hm .nc .a{color:#808080}body.hm .nc p{color:#4a4a4a}body.hm .nc .ni{background:#e6e6e6}
+body.hm .nempty{color:#777}
+body.hm .grab i{background:#b8b8b8}
+body.hm .sheet{background:#f1f3f5;color:#191919}
+body.hm .sheet h4{color:#7a7a7a}
+body.hm .chip{border-color:#d4d4d4;color:#222}
+body.hm .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+body.hm .rl span{color:#666}
+body.hm .bat{background:#fff}body.hm .bat .ln{border-color:#eee}body.hm .bat .ln span:first-child{color:#888}
+body.hm .tips{color:#555}
+body.hm .menu button{color:#222;border-color:#e3e3e3}
+body.hm .ok{color:#1a9c4a}body.hm .warn{color:#e0402b}
 /* шторка */
-#qs{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;background:rgba(12,12,12,.9);color:#f2f2f2;text-shadow:none;transform:translateY(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);border-radius:0 0 28px 28px;visibility:hidden}
+#qs{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;display:flex;flex-direction:column;background:rgba(12,12,12,.9);color:#f2f2f2;text-shadow:none;transform:translateY(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);border-radius:0 0 28px 28px;visibility:hidden}
 #qs.on,#qs.drag{visibility:visible}#qs.on{transform:none}#qs.drag{transition:none}
 body:not(.noblur) #qs{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 body.noblur #qs{background:rgba(12,12,12,.97)}
@@ -107,13 +165,15 @@ body.noblur #qs{background:rgba(12,12,12,.97)}
     <div class="rail" id="rail"></div>
   </div>
   <div class="page home" id="home">
-    <div class="clock dot" id="clock"></div>
-    <div class="info" id="info"></div>
-    <div class="fav" id="fav"></div>
+    <div class="hcard" id="hcard"><div class="clock dot" id="clock"></div>
+    <div class="info" id="info"></div></div>
+    <div class="pdots" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="dockbar"><div class="fav" id="fav"></div></div>
     <div class="hint" id="hint"></div>
   </div>
 </div>
 <div class="bubble dot" id="bubble"></div>
+<div id="qsback" hidden></div>
 <div id="qs" aria-hidden="true">
   <div class="qtop"><div><div class="qtime dot" id="qtime"></div><div class="qdate" id="qdate"></div></div>
     <div class="qbtns"><button class="rb" data-q="sys" aria-label="Системная шторка"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><button class="rb" data-q="set" aria-label="Настройки лаунчера"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button></div></div>
@@ -125,15 +185,20 @@ body.noblur #qs{background:rgba(12,12,12,.97)}
 </div>
 <div class="shade" id="shade" hidden><div class="sheet" id="sheet"></div></div>
 
+<script src="faces.js"></script>
 <script>
 {
 const A=window.Android||null,$=id=>document.getElementById(id);
 const D={swipe:"right",curve:55,curveSide:"out",mag:true,fade:true,dsz:36,dfs:19,lhStyle:"big",lhRed:true,rail:true,dim:70,
- clockPos:"left",csz:96,showInfo:true,cols:"4",isz:56,labels:true,shape:"circle",mono:false,txt:"#ffffff",acc:"#d71921",blur:true,lite:false,pull:"mine",fav:null};
+ clockPos:"left",csz:96,showInfo:true,cols:"4",isz:56,labels:true,shape:"circle",mono:false,txt:"#ffffff",acc:"#0A59F7",blur:true,lite:false,pull:"mine",theme:"harmony",lk:null,fav:null};
+D.shape="squircle";D.lhRed=false;
 let dev={lowEnd:false,maxHz:120,brand:"demo",model:"",sdk:34};if(A){try{dev={...dev,...JSON.parse(A.device())}}catch(e){}}
 let saved=null;try{saved=localStorage.getItem("dl")}catch(e){}
 let S;try{S={...D,...JSON.parse(saved||"{}")}}catch(e){S={...D}}
 if(!saved&&dev.lowEnd){S.lite=true;S.blur=false}
+try{if(saved&&!("theme" in JSON.parse(saved))){S.theme="harmony";S.acc="#0A59F7";S.shape="squircle";S.lhRed=false}}catch(e){}
+S.lk=Object.assign({},window.LKD,S.lk||{});
+const THEME={harmony:{acc:"#0A59F7",shape:"squircle",lhRed:false},dot:{acc:"#d71921",shape:"circle",lhRed:true}};
 const save=()=>{try{localStorage.setItem("dl",JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let APPS=[],ver=-1,q="",open=false;
@@ -154,7 +219,7 @@ function renderHome(){
   const favs=(S.fav||[]).map(k=>APPS.find(a=>key(a)===k)).filter(Boolean);
   $("fav").innerHTML=favs.length?favs.map(a=>`<div class="ic" data-k="${esc(key(a))}">${icon(a)}${S.labels?`<span>${esc(a.n)}</span>`:""}</div>`).join("")
     :`<div class="empty-fav">Удерживайте приложение в меню, чтобы добавить его сюда</div>`;
-  $("hint").textContent=(S.swipe==="left"?"← смахните влево: все приложения":"смахните вправо → все приложения")+(S.pull!=="none"?" · вниз: шторка":"")+" · удерживайте экран: настройки";
+  $("hint").textContent=(S.swipe==="left"?"← смахните влево: все приложения":"смахните вправо → все приложения")+(S.pull!=="none"?(S.theme==="harmony"&&S.pull==="mine"?" · вниз слева: уведомления, справа: управление":" · вниз: шторка"):"")+" · удерживайте экран: настройки";
 }
 const letter=n=>{const c=(n.trim()[0]||"#").toUpperCase();return /[0-9]/.test(c)?"#":c};
 function renderDrawer(){
@@ -176,7 +241,7 @@ function apply(){
   r.setProperty("--cols",S.cols);r.setProperty("--shape",{circle:"50%",squircle:"30%",square:"10%",none:"0"}[S.shape]);
   $("clock").className="clock dot"+(S.clockPos==="center"?" c":"");$("info").className="info"+(S.clockPos==="center"?" c":"");$("info").hidden=!S.showInfo;
   $("pager").classList.toggle("rev",S.swipe==="left");
-  document.body.classList.toggle("noblur",!S.blur||S.lite);document.body.classList.toggle("lite",S.lite);
+  document.body.classList.toggle("noblur",!S.blur||S.lite);document.body.classList.toggle("lite",S.lite);document.body.classList.toggle("hm",S.theme==="harmony");
 }
 function renderAll(){apply();renderHome();renderDrawer()}
 function tick(){
@@ -224,7 +289,7 @@ document.addEventListener("pointermove",e=>{
   if(Math.abs(dx)>10||Math.abs(dy)>10){moved=true;clearTimeout(lpT);lp&&lp.classList.remove("pr")}
   if(mode==="y"){qsFollow(dy);return}
   if(mode==="?"){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy))mode="x",pager.classList.add("drag");
-    else if(Math.abs(dy)>12){if(!open&&dy>0&&S.pull!=="none"){if(S.pull==="sys"){A&&A.systemShade();mode=null;return}mode="y";qsStart();qsFollow(dy);return}mode=null;return}else return}
+    else if(Math.abs(dy)>12){if(!open&&dy>0&&S.pull!=="none"){if(S.pull==="sys"){A&&A.systemShade();mode=null;return}mode="y";qsStart(sx);qsFollow(dy);return}mode=null;return}else return}
   const w=innerWidth,[hT,oT]=S.swipe==="left"?[0,-w]:[-w,0],t=Math.max(-w,Math.min(0,(open?oT:hT)+dx));pager.style.transform=`translateX(${t}px)`;
 });
 document.addEventListener("pointerup",e=>{
@@ -263,6 +328,7 @@ function appMenu(k){
       save();renderHome();closeSheet()}});
 }
 const CTL=[
+ ["Стиль"],["theme","c","Оформление",[["harmony","HarmonyOS"],["dot","Dot (Nothing)"]]],
  ["Экономия"],["lite","t","Облегчённый режим (для слабых телефонов)"],["blur","t","Размытие фона (выключите — экономнее)"],
  ["Шторка"],["pull","c","Свайп вниз на главном",[["mine","Моя шторка"],["sys","Системная"],["none","Ничего"]]],
  ["Меню приложений"],["swipe","c","Открывать свайпом",[["right","Вправо →"],["left","← Влево"]]],
@@ -284,11 +350,11 @@ function settings(){
     if(t==="r")return `<label class="rl"><span>${l}</span><input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"></label>`;
     if(t==="t")return `<label class="tg"><input type="checkbox" data-k="${k}" ${S[k]?"checked":""}>${l}</label>`;
     return `<label class="clr"><input type="color" data-k="${k}" value="${S[k]}">${l}</label>`}).join("");
-  sheet(`<h2>Настройки</h2>${batt()}${h}<h4>Телефон</h4><div class="row"><button class="chip" data-x="wall">Сменить обои</button><button class="chip" data-x="sys">Настройки телефона</button><button class="chip" data-x="home">Выбрать другой главный экран</button></div><div class="row"><button class="chip red" data-x="reset">Сбросить вид</button></div>`,el=>{
+  sheet(`<h2>Настройки</h2><h4>Экран блокировки</h4><div class="row"><button class="chip on" data-x="lock">Циферблаты экрана блокировки</button></div>${batt()}${h}<h4>Телефон</h4><div class="row"><button class="chip" data-x="wall">Сменить обои</button><button class="chip" data-x="sys">Настройки телефона</button><button class="chip" data-x="home">Выбрать другой главный экран</button></div><div class="row"><button class="chip red" data-x="reset">Сбросить вид</button></div>`,el=>{
     el.oninput=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.type==="checkbox"?e.target.checked:e.target.type==="range"?+e.target.value:e.target.value;save();renderAll()};
     el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-      if(b.dataset.v!==undefined){const r=b.parentElement;S[r.dataset.k]=b.dataset.v;r.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));save();renderAll()}
-      const x=b.dataset.x;if(x==="disp"&&A)A.openDisplay();if(x==="bu"&&A)A.openBatteryUsage();if(x==="saver"&&A)A.openSaver();if(x==="wall"&&A)A.wallpaper();if(x==="sys"&&A)A.settings();if(x==="home"&&A)A.homeSettings();
+      if(b.dataset.v!==undefined){const r=b.parentElement;S[r.dataset.k]=b.dataset.v;if(r.dataset.k==="theme"){Object.assign(S,THEME[b.dataset.v]);save();renderAll();settings();return}r.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));save();renderAll()}
+      const x=b.dataset.x;if(x==="lock"){lockEditor();return}if(x==="disp"&&A)A.openDisplay();if(x==="bu"&&A)A.openBatteryUsage();if(x==="saver"&&A)A.openSaver();if(x==="wall"&&A)A.wallpaper();if(x==="sys"&&A)A.settings();if(x==="home"&&A)A.homeSettings();
       if(x==="reset"){const f=S.fav;S={...D,fav:f};save();renderAll();settings()}}});
 }
 function batt(){
@@ -317,6 +383,42 @@ function batt(){
    <div class="row"><button class="chip" data-x="disp">Экран</button><button class="chip" data-x="bu">Что тратит батарею</button><button class="chip" data-x="saver">Режим экономии</button></div>
    <ol class="tips">${tips.map(x=>`<li>${x}</li>`).join("")}</ol>`;
 }
+/* ---------- редактор циферблатов ---------- */
+const LKC=[
+ ["color","k","Цвет цифр"],["acc","k","Акцент"],
+ ["size","r","Размер",60,150],["scrim","r","Затемнение обоев",0,70],
+ ["pos","c","Положение",[["top","Сверху"],["center","По центру"]]],
+ ["bold","t","Жирные цифры"],["date","t","Дата"],["batt","t","Заряд батареи"],["notif","t","Число уведомлений"],["sec","t","Секундная стрелка (для «Стрелки»)"]
+];
+function lockStatusHtml(){
+  let st={enabled:false,overlay:true,notifPerm:true};if(A){try{st=JSON.parse(A.lockStatus())}catch(e){}}
+  let h=`<label class="tg"><input type="checkbox" id="lkon" ${st.enabled?"checked":""}>Показывать на экране блокировки</label>`;
+  if(st.enabled&&!st.overlay)h+=`<div class="lkst"><b class="warn">Нужно разрешение.</b> Включите «Поверх других окон» для Dot Launcher, иначе циферблат не появится.<div class="row"><button class="chip on" data-y="ov">Разрешить</button></div></div>`;
+  else if(st.enabled)h+=`<div class="lkst"><span class="ok">Работает.</span> Выключите экран и включите снова. Свайп вверх открывает обычную разблокировку: PIN или отпечаток.${/huawei|honor/i.test(dev.brand)?`<br><br>Huawei: если циферблат не появляется — «О приложении» → Права → включите «Всплывающие окна в фоне» и «Показ на экране блокировки».<div class="row"><button class="chip" data-y="app">О приложении</button></div>`:""}</div>`;
+  return h;
+}
+function facesHtml(){
+  return FACES.map(([k,n])=>`<button class="fp${S.lk.face===k?" on":""}" data-f="${k}"><div class="scr">${renderFace({...S.lk,face:k},new Date(),{batt:87,notif:3},138)}</div>${n}</button>`).join("");
+}
+function lockEditor(){
+  const ctl=LKC.map(c=>{const [k,t,l,a,b]=c;const v=S.lk[k];
+    if(t==="c")return `<div class="row" data-lk="${k}">${a.map(([x,n])=>`<button class="chip${v===x?" on":""}" data-v="${x}">${n}</button>`).join("")}</div>`;
+    if(t==="r")return `<label class="rl"><span>${l}</span><input type="range" data-lk="${k}" min="${a}" max="${b}" value="${+v}"></label>`;
+    if(t==="t")return `<label class="tg"><input type="checkbox" data-lk="${k}" ${v?"checked":""}>${l}</label>`;
+    return `<label class="clr"><input type="color" data-lk="${k}" value="${esc(v)}">${l}</label>`}).join("");
+  sheet(`<h2>Циферблаты</h2><div id="lkst">${lockStatusHtml()}</div><h4>Выберите циферблат</h4><div class="fcar" id="fcar">${facesHtml()}</div><h4>Настройка</h4>${ctl}
+    <div class="row"><button class="chip on" data-y="prev">Посмотреть на весь экран</button><button class="chip" data-y="back">← Настройки</button></div>`,el=>{
+    const upd=()=>{save();const f=$("fcar"),sl=f.scrollLeft;f.innerHTML=facesHtml();f.scrollLeft=sl};
+    el.oninput=e=>{const k=e.target.dataset.lk;
+      if(e.target.id==="lkon"){A&&A.setLock(e.target.checked);setTimeout(()=>{$("lkst").innerHTML=lockStatusHtml()},400);return}
+      if(!k)return;S.lk[k]=e.target.type==="checkbox"?e.target.checked:e.target.type==="range"?+e.target.value:e.target.value;upd()};
+    el.onclick=e=>{const f=e.target.closest(".fp");if(f){S.lk.face=f.dataset.f;upd();return}
+      const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.v!==undefined&&b.parentElement.dataset.lk){const r=b.parentElement;S.lk[r.dataset.lk]=b.dataset.v;r.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));upd();return}
+      const y=b.dataset.y;if(y==="ov"&&A)A.askOverlay();if(y==="app"&&A)A.info("com.dotlauncher");if(y==="prev"){save();A&&A.previewLock()}if(y==="back")settings()};
+    requestAnimationFrame(()=>{const on=$("fcar").querySelector(".on");on&&on.scrollIntoView({inline:"center",block:"nearest"})});
+  });
+}
 /* ---------- шторка ---------- */
 const qs=$("qs");let qsOpen=false,QS={},NOT=[];
 const IC={
@@ -335,7 +437,8 @@ function qsState(){
   else if(!QS.demo)QS={demo:1,hasTorch:true,torch:false,canWrite:true,bright:140,auto:false,rotate:true,dnd:false,dndAccess:true,notifAccess:true};
 }
 function renderTiles(){
-  $("tiles").innerHTML=TILES.filter(([k])=>k!=="torch"||QS.hasTorch!==false).map(([k,l])=>`<button class="tile${QS[k]===true?" on":""}" data-t="${k}"><i><svg viewBox="0 0 24 24">${IC[k]}</svg></i>${l}</button>`).join("");
+  const order=S.theme==="harmony"?["wifi","net","torch","bt","dnd","rotate","volume","loc"]:TILES.map(t=>t[0]);
+  $("tiles").innerHTML=order.map(k=>TILES.find(t=>t[0]===k)).filter(([k])=>k!=="torch"||QS.hasTorch!==false).map(([k,l])=>`<button class="tile${QS[k]===true?" on":""}${S.theme==="harmony"&&(k==="wifi"||k==="net")?" wide":""}" data-t="${k}"><i><svg viewBox="0 0 24 24">${IC[k]}</svg></i>${l}</button>`).join("");
   $("brt").innerHTML=QS.canWrite?`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><input type="range" id="bri" min="1" max="255" value="${+QS.bright||128}" aria-label="Яркость"><button class="chip${QS.auto?" on":""}" id="auto">Авто</button>`
     :`<button class="chip" id="askw" style="width:100%">Разрешить менять яркость и автоповорот</button>`;
 }
@@ -351,14 +454,15 @@ function renderN(){
   $("nlist").innerHTML=NOT.length?NOT.map(n=>`<div class="nc" data-k="${esc(n.k)}" data-c="${n.c?1:0}">${n.i?`<img src="data:image/${n.i.startsWith("UklGR")?"webp":"png"};base64,${n.i}" alt="">`:`<span class="ni"></span>`}<div style="flex:1;min-width:0"><div class="a"><span>${esc(n.app)}</span><span>${ago(n.w)}</span></div><b>${esc(n.t)}</b>${n.x?`<p>${esc(n.x)}</p>`:""}</div></div>`).join(""):`<div class="nempty">Нет новых уведомлений</div>`;
 }
 function qsTime(){const d=new Date(),p=n=>String(n).padStart(2,"0");$("qtime").innerHTML=`${p(d.getHours())}<b>:</b>${p(d.getMinutes())}`;$("qdate").textContent=$("info").textContent||d.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}
-function qsStart(){qsState();renderTiles();qsTime();qsOpen=true;renderN();qsOpen=false;qs.classList.add("drag")}
-function qsFollow(dy){const H=innerHeight;qs.style.transform=`translateY(${Math.min(0,-H+dy)}px)`}
+function qsStart(x){const hm=S.theme==="harmony",l=x<innerWidth/2;qs.classList.toggle("ntf",hm&&l);qs.classList.toggle("ctl",hm&&!l);qsState();renderTiles();qsTime();qsOpen=true;renderN();qsOpen=false;qs.classList.add("drag")}
+function qsFollow(dy){const H=qs.offsetHeight||innerHeight;qs.style.transform=`translateY(${Math.min(0,-H+dy)}px)`}
 function qsEnd(openIt){qs.classList.remove("drag");qs.style.transform="";openIt?qsShow():qsHide()}
-function qsShow(){if(!qsOpen){qsState();renderTiles();qsTime()}qsOpen=true;qs.classList.add("on");qs.setAttribute("aria-hidden","false");renderN()}
-function qsHide(){qsOpen=false;qs.classList.remove("on");qs.setAttribute("aria-hidden","true")}
+function qsShow(){if(!qsOpen){qsState();renderTiles();qsTime()}qsOpen=true;qs.classList.add("on");qs.setAttribute("aria-hidden","false");$("qsback").hidden=false;renderN()}
+function qsHide(){qsOpen=false;$("qsback").hidden=true;qs.classList.remove("on");qs.setAttribute("aria-hidden","true")}
 window.onQs=()=>{if(qsOpen){qsState();renderTiles()}};
 window.onNotifs=()=>{if(qsOpen)renderN()};
 const later=()=>setTimeout(()=>{qsState();renderTiles()},350);
+$("qsback").addEventListener("click",()=>qsHide());
 qs.addEventListener("click",e=>{
   const t=e.target.closest(".tile"),b=e.target.closest("[data-q]");
   if(t){const k=t.dataset.t;
@@ -405,7 +509,7 @@ qs.addEventListener("pointerup",qup);qs.addEventListener("pointercancel",qup);
 /* связь с Android */
 window.onBack=()=>{if(!$("shade").hidden)closeSheet();else if(qsOpen)qsHide();else if(open)setOpen(false)};
 window.onHome=()=>{closeSheet();qsHide();setOpen(false);q="";$("srch").value="";renderDrawer();al.scrollTop=0};
-window.onResumeApp=()=>{loadApps();tick();if(qsOpen){qsState();renderTiles();renderN()}};
+window.onResumeApp=()=>{loadApps();tick();if(!$("shade").hidden&&$("lkst"))$("lkst").innerHTML=lockStatusHtml();if(qsOpen){qsState();renderTiles();renderN()}};
 loadApps();tick();
 setTimeout(()=>{tick();setInterval(tick,60000)},60000-Date.now()%60000+50);
 }
