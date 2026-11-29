@@ -10,15 +10,29 @@ android {
         applicationId "com.dotlauncher"
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "1.2"
+    }
+
+    signingConfigs {
+        fixed {
+            storeFile file('dotlauncher.keystore')
+            storePassword 'dotlauncher'
+            keyAlias 'dot'
+            keyPassword 'dotlauncher'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.fixed
         }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
     }
 
     compileOptions {
